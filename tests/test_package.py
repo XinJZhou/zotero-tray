@@ -34,8 +34,9 @@ class PackageTests(unittest.TestCase):
             })
             manifest = json.loads(archive.read("manifest.json"))
             self.assertEqual(manifest["applications"]["zotero"]["strict_max_version"], "10.0.*")
-            self.assertEqual(manifest["author"], "lisontowind")
-            repository = manifest["homepage_url"]
+            self.assertEqual(manifest["author"], "XinJZhou")
+            repository = "https://github.com/XinJZhou/zotero-tray"
+            self.assertEqual(manifest["homepage_url"], repository)
             self.assertEqual(manifest["applications"]["zotero"]["update_url"],
                              repository + "/releases/latest/download/updates.json")
             for icon in manifest["icons"].values():

@@ -6,11 +6,11 @@ Windows 上的 Zotero 托盘插件。关闭主窗口后继续在后台运行，�
 
 ## 下载和安装
 
-1. 从 [GitHub Releases](https://github.com/lisontowind/zotero-tray/releases) 下载已发布版本的 `.xpi`；当前源码版本为 **0.1.4**，也可按下方命令本地构建。
+1. 从 [GitHub Releases](https://github.com/XinJZhou/zotero-tray/releases) 下载已发布版本的 `.xpi`；当前源码版本为 **0.1.5**，也可按下方命令本地构建。
 2. 在 Zotero“工具 → 插件”中停用旧托盘插件。
 3. 点击插件窗口的齿轮菜单，选择“从文件安装插件”，安装下载的 `.xpi`。
 
-已验证：Windows x64、Zotero **10.0.7**。兼容范围暂限 Zotero 10.0.x。作者：[lisontowind](https://github.com/lisontowind)。
+已验证：Windows x64、Zotero **10.0.7**。兼容范围暂限 Zotero 10.0.x。作者：[XinJZhou](https://github.com/XinJZhou)。
 
 0.1.3 配置了 GitHub Releases 自动更新入口；对应发布必须同时包含 XPI 和 `updates.json`，且正式发布后才能生效。0.1.2 及更早版本的更新地址为占位地址，需要先手动安装一次 0.1.3 或更高版本。
 
@@ -30,7 +30,7 @@ Windows 上的 Zotero 托盘插件。关闭主窗口后继续在后台运行，�
 ## 文档和验证
 
 - [完整中文说明、构建与测试方法](README.zh-CN.md)
-- [v0.1.4 发布说明](docs/releases/v0.1.4.md)
+- [v0.1.5 发布说明](docs/releases/v0.1.5.md)
 - [v0.1.4 验证记录](VALIDATION-0.1.4.md)
 - [MIT 许可证](LICENSE)
 

@@ -6,7 +6,7 @@
 
 ## 安装和使用
 
-1. 从 [GitHub Releases](https://github.com/lisontowind/zotero-tray/releases) 下载已发布的发行包，或构建 `dist/zotero-tray-0.1.4.xpi`。作者为 [lisontowind](https://github.com/lisontowind)。
+1. 从 [GitHub Releases](https://github.com/XinJZhou/zotero-tray/releases) 下载已发布的发行包，或构建 `dist/zotero-tray-0.1.5.xpi`。作者为 [XinJZhou](https://github.com/XinJZhou)。
 2. 在 Zotero 的“工具 → 插件”中停用旧的 Minimize Zotero To Tray，避免两个插件同时拦截关闭事件。
 3. 通过插件窗口的齿轮菜单选择“从文件安装插件”，选择本项目的 `.xpi`。
 4. Zotero 启动后会出现托盘图标。如果 Windows 把图标放在折叠区域，可在任务栏的隐藏图标区域找到它。
@@ -35,7 +35,7 @@ python -m unittest discover -s tests -p test_package.py
 
 构建脚本固定 ZIP 条目时间与顺序，输出 `.xpi`、`.xpi.sha256` 和 `dist/updates.json`。更新清单包含插件 ID、版本、固定版本下载链接、SHA-256 及兼容范围。安装包不包含测试驱动。
 
-发布时运行 `python scripts/build.py --tag v0.1.4`，标签必须与清单版本一致。推送版本标签会触发 `.github/workflows/release.yml`：先在 Linux 和 Windows 上测试，再创建包含 XPI、校验文件和更新清单的 GitHub Release 草稿。核对草稿后正式发布，`releases/latest/download/updates.json` 才会提供该版本；草稿和预发布版本不作为稳定更新入口。普通 PR 和手动运行工作流只做验证。
+发布时运行 `python scripts/build.py --tag v0.1.5`，标签必须与清单版本一致。推送版本标签会触发 `.github/workflows/release.yml`：先在 Linux 和 Windows 上测试，再创建包含 XPI、校验文件和更新清单的 GitHub Release 草稿。核对草稿后正式发布，`releases/latest/download/updates.json` 才会提供该版本；草稿和预发布版本不作为稳定更新入口。普通 PR 和手动运行工作流只做验证。
 
 Windows 上推荐使用一键真实测试入口（需要 Node.js、Python 和已安装的 Zotero 10）：
 
