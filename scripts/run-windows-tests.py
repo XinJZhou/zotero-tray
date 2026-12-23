@@ -72,7 +72,7 @@ def main():
     parser.add_argument("--zotero", type=Path, default=Path(r"C:\Program Files\Zotero\zotero.exe"))
     args = parser.parse_args()
     if sys.platform != "win32" or not args.zotero.is_file():
-        parser.error("Windows and an installed Zotero 10 are required; use --zotero for its executable")
+        parser.error("Windows and an installed Zotero 10 or 11 are required; use --zotero for its executable")
     # Never connect to an existing debug instance or alter its test profile.
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 2829))

@@ -1,12 +1,12 @@
 # Zotero Tray
 
-为 Windows 上的 Zotero 10 提供关闭到托盘、恢复窗口和右键正常退出功能。
+为 Windows 上的 Zotero 10 或 11 提供关闭到托盘、恢复窗口和右键正常退出功能。
 
 这是纯 Zotero 插件：安装包内只有可读 JavaScript 和清单，不附带 EXE/DLL，不启动辅助进程，不运行 PowerShell，不监听本地端口。
 
 ## 安装和使用
 
-1. 从 [GitHub Releases](https://github.com/XinJZhou/zotero-tray/releases) 下载已发布的发行包，或构建 `dist/zotero-tray-0.1.5.xpi`。作者为 [XinJZhou](https://github.com/XinJZhou)。
+1. 从 [GitHub Releases](https://github.com/XinJZhou/zotero-tray/releases) 下载已发布的发行包，或构建 `dist/zotero-tray-0.1.6.xpi`。作者为 [XinJZhou](https://github.com/XinJZhou)。
 2. 在 Zotero 的“工具 → 插件”中停用旧的 Minimize Zotero To Tray，避免两个插件同时拦截关闭事件。
 3. 通过插件窗口的齿轮菜单选择“从文件安装插件”，选择本项目的 `.xpi`。
 4. Zotero 启动后会出现托盘图标。如果 Windows 把图标放在折叠区域，可在任务栏的隐藏图标区域找到它。
@@ -25,7 +25,7 @@
 
 ## 构建和验证
 
-只需要 Python 3.9+；运行测试还需要 Node.js 18+ 和已安装的 Zotero 10。
+只需要 Python 3.9+；运行测试还需要 Node.js 18+ 和已安装的 Zotero 10 或 11。
 
 ```powershell
 python scripts/build.py
@@ -35,9 +35,9 @@ python -m unittest discover -s tests -p test_package.py
 
 构建脚本固定 ZIP 条目时间与顺序，输出 `.xpi`、`.xpi.sha256` 和 `dist/updates.json`。更新清单包含插件 ID、版本、固定版本下载链接、SHA-256 及兼容范围。安装包不包含测试驱动。
 
-发布时运行 `python scripts/build.py --tag v0.1.5`，标签必须与清单版本一致。推送版本标签会触发 `.github/workflows/release.yml`：先在 Linux 和 Windows 上测试，再创建包含 XPI、校验文件和更新清单的 GitHub Release 草稿。核对草稿后正式发布，`releases/latest/download/updates.json` 才会提供该版本；草稿和预发布版本不作为稳定更新入口。普通 PR 和手动运行工作流只做验证。
+发布时运行 `python scripts/build.py --tag v0.1.6`，标签必须与清单版本一致。推送版本标签会触发 `.github/workflows/release.yml`：先在 Linux 和 Windows 上测试，再创建包含 XPI、校验文件和更新清单的 GitHub Release 草稿。核对草稿后正式发布，`releases/latest/download/updates.json` 才会提供该版本；草稿和预发布版本不作为稳定更新入口。普通 PR 和手动运行工作流只做验证。
 
-Windows 上推荐使用一键真实测试入口（需要 Node.js、Python 和已安装的 Zotero 10）：
+Windows 上推荐使用一键真实测试入口（需要 Node.js、Python 和已安装的 Zotero 10 或 11）：
 
 ```powershell
 python scripts/run-windows-tests.py
@@ -47,7 +47,7 @@ python scripts/run-windows-tests.py --zotero "D:\Apps\Zotero\zotero.exe"
 
 脚本先执行单元和打包测试，再生成测试驱动并离线安装到 `artifacts/test-profile/profile`，启动独立 Zotero 实例，执行集成测试并正常退出。随后以正式 XPI 重启同一独立配置，核对生产包信息及隐藏/恢复行为，再正常退出。测试配置固定使用自己的数据目录和 Marionette 端口 2829；端口已被使用时拒绝启动。Marionette 安装与退出操作会核对配置目录，避免操作日常实例。日志保存在 `artifacts/test-profile/native-stdout.log` 和 `production-stdout.log`。测试失败时也尝试正常退出，不强制终止 Zotero。
 
-GitHub Actions 的手动运行选项 `native_windows` 默认关闭；启用前需配置具有交互桌面、已安装 Zotero 10 的 Windows x64 自托管运行器。原生测试结果及日志会作为工作流附件保存。真实多屏、Explorer 重启和休眠恢复仍按 [Windows 人工验证清单](docs/windows-validation.md) 检查。
+GitHub Actions 的手动运行选项 `native_windows` 默认关闭；启用前需配置具有交互桌面、已安装 Zotero 10 或 11 的 Windows x64 自托管运行器。原生测试结果及日志会作为工作流附件保存。真实多屏、Explorer 重启和休眠恢复仍按 [Windows 人工验证清单](docs/windows-validation.md) 检查。
 
 真实集成测试使用工作区内的独立 Zotero 配置和数据目录，不访问日常文献库：
 
@@ -69,7 +69,7 @@ python scripts/quit-test-profile.py
 
 ## 安全和兼容性说明
 
-已验证的平台和具体结果见 `VALIDATION-0.1.4.md`；旧版 `VALIDATION*.md` 保留历史记录。当前清单允许 Zotero 10.0.x；其他版本、32 位及 ARM 原生环境尚未验证。
+本次测试环境见 [v0.1.6 发布说明](docs/releases/v0.1.6.md)。旧版 `VALIDATION*.md` 保留历史记录。当前清单允许 Zotero 10.0 至 11.0.x；其他版本、32 位及 ARM 原生环境尚未验证。
 
 插件只加载 Windows 系统目录中的系统 DLL。托盘和自绘菜单在专用 ChromeWorker 中运行，Windows 回调、消息窗口和消息泵属于同一线程。主窗口的原生窗口过程不被替换。清理采用协作停止，菜单打开时也可退出，避免留下失效的原生回调。
 

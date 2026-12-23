@@ -33,7 +33,8 @@ class PackageTests(unittest.TestCase):
                 "manifest.json", "bootstrap.js", "content/tray-worker.js", "content/appearance.js", "icons/icon.svg", "LICENSE"
             })
             manifest = json.loads(archive.read("manifest.json"))
-            self.assertEqual(manifest["applications"]["zotero"]["strict_max_version"], "10.0.*")
+            self.assertEqual(manifest["applications"]["zotero"]["strict_min_version"], "10.0")
+            self.assertEqual(manifest["applications"]["zotero"]["strict_max_version"], "11.0.*")
             self.assertEqual(manifest["author"], "XinJZhou")
             repository = "https://github.com/XinJZhou/zotero-tray"
             self.assertEqual(manifest["homepage_url"], repository)
